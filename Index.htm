@@ -1,1 +1,170 @@
 
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>MASTER.am | Վարպետներ Հայաստանում</title>
+<style>
+:root{--gold:#d6ad52;--bg:#101010;--card:#1c1c1c;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid #554321;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#101010;z-index:5}
+.logo{font-size:27px;font-weight:900;color:var(--gold)}
+.logo span{color:white}
+nav{display:flex;gap:15px}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:65px 18px 35px;background:linear-gradient(140deg,#202020,#101010)}
+.hero h1{font-size:35px;margin:0 0 15px}
+.gold{color:var(--gold)}
+.hero p{color:#ccc;line-height:1.7}
+.search{max-width:520px;margin:25px auto;display:flex;gap:8px}
+input,select{padding:14px;border-radius:9px;border:1px solid #555;background:#292929;color:white;width:100%;font-size:15px}
+button{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:14px 18px;font-weight:bold;font-size:15px;cursor:pointer}
+.search button{white-space:nowrap}
+.container{max-width:950px;margin:auto;padding:25px 17px}
+h2{font-size:24px}
+.sub{color:var(--muted);margin-top:-8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.item{background:var(--card);border:1px solid #554321;border-radius:13px;padding:23px 8px;text-align:center;cursor:pointer}
+.item:hover{border-color:var(--gold)}
+.emoji{font-size:28px;margin-bottom:10px}
+.item strong{font-size:14px}
+.section{margin-top:35px}
+.card{background:var(--card);border:1px solid #393939;border-radius:14px;padding:20px;margin-top:15px}
+.card p{color:#bbb;line-height:1.6}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+footer{text-align:center;padding:35px 15px;color:#aaa;border-top:1px solid #333;margin-top:40px}
+footer strong{color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#202020;border:1px solid var(--gold);padding:23px;border-radius:15px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
+.modal-box input,.modal-box select{margin:8px 0}
+.close{float:right;background:#444;color:white;padding:7px 12px}
+.full{width:100%;margin-top:12px}
+.note{font-size:12px;color:#999}
+@media(max-width:550px){nav{gap:9px}nav a{font-size:11px}.hero h1{font-size:29px}.grid{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MASTER<span>.am</span></div>
+<nav>
+<a href="#services">Ծառայություններ</a>
+<a href="#about">Մեր մասին</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Գտիր քո <span class="gold">վարպետին</span></h1>
+<p>Վարպետներ։ Ծառայություններ։ Հնարավորություններ։<br>Քո վստահելի մասնագետը՝ մեկ հարթակում։</p>
+<div class="search">
+<input id="search" placeholder="Ի՞նչ վարպետ ես փնտրում">
+<button onclick="searchService()">Որոնել</button>
+</div>
+</section>
+
+<main class="container">
+<section id="services">
+<h2>Ծառայություններ</h2>
+<p class="sub">Ընտրիր անհրաժեշտ մասնագիտությունը</p>
+<div class="grid" id="categories">
+<div class="item" onclick="choose('Բետոնագործ')"><div class="emoji">🧱</div><strong>Բետոնագործ</strong></div>
+<div class="item" onclick="choose('Սալիկապատող')"><div class="emoji">🔲</div><strong>Սալիկապատող</strong></div>
+<div class="item" onclick="choose('Էլեկտրիկ')"><div class="emoji">⚡</div><strong>Էլեկտրիկ</strong></div>
+<div class="item" onclick="choose('Սանտեխնիկ')"><div class="emoji">🚿</div><strong>Սանտեխնիկ</strong></div>
+<div class="item" onclick="choose('Ներկարար')"><div class="emoji">🎨</div><strong>Ներկարար</strong></div>
+<div class="item" onclick="choose('Այլ աշխատանք')"><div class="emoji">🛠️</div><strong>Այլ աշխատանք</strong></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Սկսիր հենց հիմա</h2>
+<div class="card">
+<h3 class="gold">Փնտրո՞ւմ ես վարպետ</h3>
+<p>Տեղադրիր քո աշխատանքի պատվերը և գտիր համապատասխան մասնագետի։</p>
+<button class="full" onclick="openModal('order')">Ստեղծել պատվեր</button>
+</div>
+<div class="card">
+<h3 class="gold">Դո՞ւ ես վարպետ</h3>
+<p>Միացիր MASTER.am-ին, ներկայացրու քո աշխատանքները և գտիր նոր հաճախորդներ։</p>
+<button class="full" onclick="openModal('master')">Գրանցվել որպես վարպետ</button>
+</div>
+</section>
+
+<section class="section" id="about">
+<h2>Մեր նպատակը</h2>
+<div class="card">
+<p>MASTER.am-ը հարթակ է, որը միավորում է Հայաստանի վարպետներին և ծառայությունների կարիք ունեցող մարդկանց։</p>
+<p>Մեկնարկում ենք Երևանից՝ նպատակ ունենալով հասնել Հայաստանի բոլոր մարզեր։</p>
+<div class="gold"><strong>YOUR SKILL. YOUR OPPORTUNITY.</strong></div>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>MASTER.am</strong><br>
+Վարպետներ։ Ծառայություններ։ Հնարավորություններ։<br>
+© 2026 MASTER.am
+</footer>
+
+<div class="modal" id="order">
+<div class="modal-box">
+<button class="close" onclick="closeModal('order')">✕</button>
+<h2>Ստեղծել պատվեր</h2>
+<input id="customer" placeholder="Անուն">
+<input id="phone" placeholder="Հեռախոսահամար" type="tel">
+<select id="job">
+<option value="">Ընտրիր ծառայությունը</option>
+<option>Բետոնագործ</option><option>Սալիկապատող</option>
+<option>Էլեկտրիկ</option><option>Սանտեխնիկ</option>
+<option>Ներկարար</option><option>Այլ աշխատանք</option>
+</select>
+<input id="city" placeholder="Քաղաք կամ թաղամաս">
+<textarea id="description" placeholder="Նկարագրիր աշխատանքը" style="width:100%;margin-top:8px;padding:13px;background:#292929;color:white;border-radius:8px"></textarea>
+<button class="full" onclick="demo('Պատվերի ձևը լրացված է։ Սա ցուցադրական տարբերակ է, տվյալները չեն պահպանվում։')">Ուղարկել պատվերը</button>
+<p class="note">Այս պահին սա ցուցադրական ձև է։</p>
+</div>
+</div>
+
+<div class="modal" id="master">
+<div class="modal-box">
+<button class="close" onclick="closeModal('master')">✕</button>
+<h2>Վարպետի գրանցում</h2>
+<input placeholder="Անուն Ազգանուն">
+<input placeholder="Հեռախոսահամար" type="tel">
+<select>
+<option>Մասնագիտություն</option>
+<option>Բետոնագործ</option><option>Սալիկապատող</option>
+<option>Էլեկտրիկ</option><option>Սանտեխնիկ</option>
+<option>Ներկարար</option><option>Այլ</option>
+</select>
+<input placeholder="Աշխատանքային փորձ">
+<input placeholder="Քաղաք / Թաղամաս">
+<button class="full" onclick="demo('Շնորհակալություն։ Գրանցման ձևը ցուցադրական է, տվյալները չեն պահպանվում։')">Գրանցվել</button>
+<p class="note">Գրանցումը դեռ փորձնական է։</p>
+</div>
+</div>
+
+<script>
+function openModal(id){document.getElementById(id).style.display='flex'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+function choose(name){
+document.getElementById('search').value=name;
+document.getElementById('search').scrollIntoView({behavior:'smooth'});
+}
+function searchService(){
+let q=document.getElementById('search').value.trim();
+if(!q){alert('Գրիր մասնագիտությունը։');return}
+alert('Դու փնտրում ես՝ '+q+'. Վարպետների որոնումը շուտով կակտիվանա։');
+}
+function demo(message){alert(message)}
+window.onclick=function(e){
+if(e.target.classList.contains('modal'))e.target.style.display='none';
+}
+</script>
+</body>
+</html>
