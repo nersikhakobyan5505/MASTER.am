@@ -1,270 +1,51 @@
-
-<!DOCTYPE html>
-<html lang="hy">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>MASTER.am | Վարպետներ Հայաստանում</title>
-<style>
-:root{--gold:#d6ad52;--bg:#101010;--card:#1c1c1c;--muted:#aaa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{padding:18px 16px;border-bottom:1px solid #554321;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#101010;z-index:5}
-.logo{font-size:27px;font-weight:900;color:var(--gold)}
-.logo span{color:white}
-nav{display:flex;gap:12px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:55px 18px 35px;background:linear-gradient(140deg,#202020,#101010)}
-.hero h1{font-size:35px;margin:0 0 15px}
-.gold{color:var(--gold)}
-.hero p{color:#ccc;line-height:1.7}
-.search{max-width:520px;margin:25px auto;display:flex;gap:8px}
-input,select,textarea{padding:14px;border-radius:9px;border:1px solid #555;background:#292929;color:white;width:100%;font-size:15px;margin:7px 0}
-button{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:14px 18px;font-weight:bold;font-size:15px;cursor:pointer}
-.container{max-width:950px;margin:auto;padding:25px 17px}
-h2{font-size:24px}
-.sub{color:var(--muted);margin-top:-8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
-.item{background:var(--card);border:1px solid #554321;border-radius:13px;padding:23px 8px;text-align:center;cursor:pointer}
-.item:hover{border-color:var(--gold)}
-.emoji{font-size:28px;margin-bottom:10px}
-.item strong{font-size:14px}
-.section{margin-top:35px}
-.card{background:var(--card);border:1px solid #393939;border-radius:14px;padding:20px;margin-top:15px}
-.card p{color:#bbb;line-height:1.6}
-.full{width:100%;margin-top:12px}
-.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-footer{text-align:center;padding:35px 15px;color:#aaa;border-top:1px solid #333;margin-top:40px}
-footer strong{color:var(--gold)}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#202020;border:1px solid var(--gold);padding:23px;border-radius:15px;width:100%;max-width:430px;max-height:90vh;overflow:auto}
-.close{float:right;background:#444;color:white;padding:7px 12px}
-.note{font-size:12px;color:#aaa;line-height:1.6}
-.status{color:var(--gold);font-size:14px;line-height:1.6;margin-top:12px}
-@media(max-width:550px){nav{gap:8px}nav a{font-size:11px}.hero h1{font-size:29px}.grid{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">MASTER<span>.am</span></div>
-<nav>
-<a href="#services">Ծառայություններ</a>
-<a href="#about">Մեր մասին</a>
-<button onclick="openModal('master')">Մուտք</button>
-</nav>
-</header>
-
-<section class="hero">
-<h1>Գտիր քո <span class="gold">վարպետին</span></h1>
-<p>Վարպետներ։ Ծառայություններ։ Հնարավորություններ։<br>Քո վստահելի մասնագետը՝ մեկ հարթակում։</p>
-<div class="search">
-<input id="search" placeholder="Ի՞նչ վարպետ ես փնտրում">
-<button onclick="searchService()">Որոնել</button>
-</div>
-</section>
-
-<main class="container">
-<section id="services">
-<h2>Ծառայություններ</h2>
-<p class="sub">Ընտրիր անհրաժեշտ մասնագիտությունը</p>
-<div class="grid">
-<div class="item" onclick="choose('Բետոնագործ')"><div class="emoji">🧱</div><strong>Բետոնագործ</strong></div>
-<div class="item" onclick="choose('Սալիկապատող')"><div class="emoji">🔲</div><strong>Սալիկապատող</strong></div>
-<div class="item" onclick="choose('Էլեկտրիկ')"><div class="emoji">⚡</div><strong>Էլեկտրիկ</strong></div>
-<div class="item" onclick="choose('Սանտեխնիկ')"><div class="emoji">🚿</div><strong>Սանտեխնիկ</strong></div>
-<div class="item" onclick="choose('Ներկարար')"><div class="emoji">🎨</div><strong>Ներկարար</strong></div>
-<div class="item" onclick="choose('Այլ')"><div class="emoji">🛠️</div><strong>Այլ աշխատանք</strong></div>
-</div>
-</section>
-
-<section class="section">
-<h2>Սկսիր հենց հիմա</h2>
-<div class="card">
-<h3 class="gold">Փնտրո՞ւմ ես վարպետ</h3>
-<p>Տեղադրիր քո աշխատանքի պատվերը և գտիր համապատասխան մասնագետի։</p>
-<button class="full" onclick="alert('Պատվերների համակարգը կմիացնենք հաջորդ փուլում։')">Ստեղծել պատվեր</button>
-</div>
-<div class="card">
-<h3 class="gold">Դո՞ւ ես վարպետ</h3>
-<p>Միացիր MASTER.am-ին, ներկայացրու քո աշխատանքները և գտիր նոր հաճախորդներ։</p>
-<button class="full" onclick="openModal('master')">Գրանցվել որպես վարպետ</button>
-</div>
-</section>
-
-<section class="section" id="about">
-<h2>Մեր նպատակը</h2>
-<div class="card">
-<p>MASTER.am-ը հարթակ է, որը միավորում է Հայաստանի վարպետներին և ծառայությունների կարիք ունեցող մարդկանց։</p>
-<p>Մեկնարկում ենք Երևանից՝ նպատակ ունենալով հասնել Հայաստանի բոլոր մարզեր։</p>
-<div class="gold"><strong>YOUR SKILL. YOUR OPPORTUNITY.</strong></div>
-</div>
-</section>
-</main><section class="section container" id="myProfile" style="display:none">
-  <h2 class="gold">Իմ անձնական էջը</h2>
-
-  <div class="card">
-    <h3 id="myName">Վարպետ</h3>
-    <p>Մասնագիտություն՝ <strong id="myProfession">—</strong></p>
-    <p>Աշխատանքային փորձ՝ <strong id="myExperience">—</strong></p>
-    <p>Քաղաք՝ <strong id="myCity">—</strong></p>
-    <p>Թաղամաս՝ <strong id="myDistrict">—</strong></p>
-    <p id="myDescription">Ներկայացում</p>
-    <button class="full" onclick="alert('Անձնական էջի խմբագրումը կմիացնենք հաջորդ քայլում։')">
-      Խմբագրել իմ էջը
-    </button>
-  </div>
-</section>
-
-<footer>
-<strong>MASTER.am</strong><br>
-Վարպետներ։ Ծառայություններ։ Հնարավորություններ։<br>
-© 2026 MASTER.am
-</footer>
-
-<div class="modal" id="master">
-<div class="modal-box">
-<button class="close" onclick="closeModal('master')">✕</button>
-<h2 id="formTitle">Վարպետի գրանցում</h2>
-
-<div id="registerFields">
-<input id="fullName" placeholder="Անուն Ազգանուն">
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Գաղտնաբառ (առնվազն 6 նիշ)">
-<select id="profession">
-<option value="">Ընտրիր մասնագիտությունը</option>
-<option>Բետոնագործ</option>
-<option>Սալիկապատող</option>
-<option>Էլեկտրիկ</option>
-<option>Սանտեխնիկ</option>
-<option>Ներկարար</option>
-<option>Այլ</option>
-</select>
-<input id="experience" type="number" min="0" placeholder="Աշխատանքային փորձը՝ տարիներով">
-<input id="city" placeholder="Քաղաք">
-<input id="district" placeholder="Թաղամաս">
-<textarea id="description" placeholder="Ներկայացրու քո աշխատանքային փորձը"></textarea>
-<button class="full" onclick="registerMaster()">Գրանցվել</button>
-</div>
-
-<div id="loginFields" style="display:none">
-<input id="loginEmail" type="email" placeholder="Email">
-<input id="loginPassword" type="password" placeholder="Գաղտնաբառ">
-<button class="full" onclick="loginMaster()">Մուտք գործել</button>
-</div>
-
-<button class="full outline" onclick="toggleMode()" id="toggleButton">Արդեն գրանցվա՞ծ ես։ Մուտք գործիր</button>
-<p class="note">Գրանցվելուց հետո Email-ին կուղարկվի հաստատման հղում։ Հաստատելուց հետո կարող ես մուտք գործել։</p>
-<div id="status" class="status"></div>
-</div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://areqswoaswjpxfmgihnb.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Ud0ErTWyXosqxrnQy2Hzxw_OCe4ny8c';
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let mode = 'register';
-
-function openModal(id){
-  document.getElementById(id).style.display='flex';
-}
-function closeModal(id){
-  document.getElementById(id).style.display='none';
-}
-function choose(name){
-  document.getElementById('search').value=name;
-  document.getElementById('search').scrollIntoView({behavior:'smooth'});
-}
-function searchService(){
-  const q=document.getElementById('search').value.trim();
-  if(!q){alert('Գրիր մասնագիտությունը։');return}
-  alert('Վարպետների որոնումը կմիացնենք հաջորդ փուլում։');
-}
-function toggleMode(){
-  mode = mode === 'register' ? 'login' : 'register';
-  document.getElementById('registerFields').style.display=mode==='register'?'block':'none';
-  document.getElementById('loginFields').style.display=mode==='login'?'block':'none';
-  document.getElementById('formTitle').textContent=mode==='register'?'Վարպետի գրանցում':'Մուտք գործել';
-  document.getElementById('toggleButton').textContent=mode==='register'?'Արդեն գրանցվա՞ծ ես։ Մուտք գործիր':'Նոր օգտատե՞ր ես։ Գրանցվիր';
-  document.getElementById('status').textContent='';
-}
-function showStatus(message){
-  document.getElementById('status').textContent=message;
-}
-
-async function registerMaster(){
-  const name=document.getElementById('fullName').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-  const profession=document.getElementById('profession').value;
-  const experience=document.getElementById('experience').value;
-  const city=document.getElementById('city').value.trim();
-  const district=document.getElementById('district').value.trim();
-  const description=document.getElementById('description').value.trim();
-
-  if(!name||!email||!password||!profession){
-    showStatus('Լրացրու անունը, Email-ը, գաղտնաբառը և մասնագիտությունը։');
-    return;
-  }
-  if(password.length<6){
-    showStatus('Գաղտնաբառը պետք է ունենա առնվազն 6 նիշ։');
-    return;
-  }
-
-  showStatus('Գրանցումը կատարվում է…');
-
-  const {data,error}=await db.auth.signUp({
-    email,
-    password,
-    options:{
-      emailRedirectTo:'https://master-am.netlify.app/',
-      data:{
-        full_name:name,
-        profession,
-        experience_years:experience===''?null:Number(experience),
-        city,
-        district,
-        description
-      }
-    }
-  });
-
-  if(error){
-    showStatus('Գրանցման սխալ․ '+error.message);
-    return;
-  }
-
-  if(data.session){
-    const result=await saveMasterData(data.user);
-    if(result) showStatus('Գրանցումը հաջողվեց։ Քո վարպետի տվյալները պահպանվեցին։');
+a
   }else{
     showStatus('Գրանցումը սկսված է։ Բացիր քո Email-ը և հաստատիր ուղարկված հղումը։ Դրանից հետո վերադարձիր կայք և մուտք գործիր։');
   }
 }
 
-async function loginMaster(){
-  const email=document.getElementById('loginEmail').value.trim();
-  const password=document.getElementById('loginPassword').value;
-  if(!email||!password){
-    showStatus('Լրացրու Email-ը և գաղտնաբառը։');
-    return;
-  }
+ async function loginMaster(){
+const email=document.getElementById('loginEmail').value.trim();
+const password=document.getElementById('loginPassword').value;
+if(!email||!password){
+showStatus('Լրացրու Email-ը և գաղտնաբառը։');
+return;
+}
 
-  showStatus('Մուտք է կատարվում…');
-  const {data,error}=await db.auth.signInWithPassword({email,password});
+showStatus('Մուտք է կատարվում…');
+const {data,error}=await db.auth.signInWithPassword({email,password});
 
-  if(error){
-    showStatus('Մուտքի սխալ․ '+error.message);
-    return;
-  }
+if(error){
+showStatus('Մուտքի սխալ․ '+error.message);
+return;
+}
 
-  const result=await saveMasterData(data.user);
-  if(result){
-    showStatus('Դու հաջողությամբ մուտք գործեցիր։ Վարպետի տվյալները պահպանված են։');
-  }
+const result=await saveMasterData(data.user);
+if(result){
+showStatus('Դու հաջողությամբ մուտք գործեցիր։ Վարպետի տվյալները պահպանված են։');
+}
+}
+
+async function sendPasswordReset(){
+const email=document.getElementById('loginEmail').value.trim();
+
+if(!email){
+showStatus('Նախ գրիր քո Email-ը։');
+return;
+}
+
+showStatus('Վերականգնման նամակն ուղարկվում է…');
+
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:'https://master-am.netlify.app/'
+});
+
+if(error){
+showStatus('Սխալ․ '+error.message);
+return;
+}
+
+showStatus('Նամակն ուղարկված է։ Ստուգիր քո Email-ը։');
 }
 
 async function saveMasterData(user){
